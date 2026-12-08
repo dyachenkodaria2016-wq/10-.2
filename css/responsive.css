@@ -1,0 +1,6 @@
+@media (max-width: 860px) {
+  .sidebar { position: fixed; left: -290px; top: 0; bottom: 0; z-index: 900; transition: left 0.25s; }
+  .sidebar.open { left: 0; }
+  #btn-toggle-menu { display: inline-flex; margin-bottom: 12px; }
+  .main-content { padding: 14px; }
+}

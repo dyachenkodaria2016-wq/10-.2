@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Множини: поняття, властивості та операції над множинами (10 клас)</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+</head>
+<body>
+  <div id="register-modal" class="modal-backdrop">
+    <div class="modal-card">
+      <h2>Реєстрація учня</h2>
+      <p>Введіть прізвище, ім’я та клас для формування персонального звіту.</p>
+      <form id="student-register-form">
+        <label style="display:block; font-weight:700; margin-bottom:6px;">Прізвище та ім’я</label>
+        <input type="text" id="reg-fullname" class="input-field" placeholder="Наприклад: Коваленко Олена" required />
+        <label style="display:block; font-weight:700; margin:12px 0 6px;">Клас</label>
+        <input type="text" id="reg-class" class="input-field" placeholder="Наприклад: 10-А" required />
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:16px;">Почати роботу</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="app-layout">
+    <aside id="sidebar" class="sidebar no-print">
+      <div style="padding:8px 10px 16px; border-bottom:1px solid #1e293b; margin-bottom:12px;">
+        <div id="nav-student-name" style="font-weight:800;">Учень: не вказано</div>
+        <div id="nav-student-meta" style="font-size:13px; color:#94a3b8; margin-top:4px;">Клас: — • Час: 00 хв 00 с</div>
+        <div style="display:flex; justify-content:space-between; font-size:13px; margin-top:8px;">
+          <span>Успішність</span>
+          <strong id="nav-progress-pct">0%</strong>
+        </div>
+        <div class="progress-track"><div id="nav-progress-bar" class="progress-fill" style="width:0%"></div></div>
+      </div>
+      <ul id="main-nav-list" style="list-style:none; padding:0; margin:0;"></ul>
+    </aside>
+
+    <main class="main-content">
+      <button type="button" id="btn-toggle-menu" class="btn btn-outline btn-sm no-print">☰ Меню</button>
+      <div id="main-container"></div>
+    </main>
+  </div>
+
+  <script src="js/sets-engine.js"></script>
+  <script src="js/venn-diagrams.js"></script>
+  <script src="js/python-lab.js"></script>
+  <script src="js/theory.js"></script>
+  <script src="js/exercises.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/assessment.js"></script>
+  <script src="js/report.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    (function () {
+      function attachSafeRegister() {
+        const form = document.getElementById('student-register-form');
+        const modal = document.getElementById('register-modal');
+        if (!form || !modal) return;
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const nameInput = document.getElementById('reg-fullname');
+          const classInput = document.getElementById('reg-class');
+          const fullName = (nameInput && nameInput.value ? nameInput.value : 'Учень').trim() || 'Учень';
+          const className = (classInput && classInput.value ? classInput.value : '10 клас').trim() || '10 клас';
+          try {
+            if (window.ProgressManager && typeof window.ProgressManager.setStudent === 'function') {
+              window.ProgressManager.setStudent(fullName, className);
+            }
+          } catch (err) {}
+          modal.classList.add('hidden');
+          modal.style.display = 'none';
+          try {
+            if (window.AppUI && typeof window.AppUI.refreshAllIndicators === 'function') {
+              window.AppUI.refreshAllIndicators();
+            }
+            if (window.AppUI && typeof window.AppUI.navigateTo === 'function') {
+              window.AppUI.navigateTo('home');
+            }
+          } catch (err) {}
+        }, true);
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', attachSafeRegister);
+      } else {
+        attachSafeRegister();
+      }
+    })();
+  </script>
+
+</body>
+</html>
